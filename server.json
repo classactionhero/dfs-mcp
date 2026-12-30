@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "app.classactionhero/dfs",
+  "description": "DFS promos and state legality for 51 platforms. We earn a commission on some links.",
+  "title": "DFS Collective \u2014 Promos & Legality",
+  "version": "1.0.1",
+  "websiteUrl": "https://dfs-mcp.jzeichner.workers.dev/docs",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://dfs-mcp.jzeichner.workers.dev/mcp"
+    }
+  ],
+  "repository": {
+    "url": "https://github.com/classactionhero/dfs-mcp",
+    "source": "github"
+  }
+}
