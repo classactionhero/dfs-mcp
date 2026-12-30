@@ -1,0 +1,6 @@
+{
+  "name": "dfs-collective-promos",
+  "version": "1.0.0",
+  "description": "Signup offers, promo codes, state legality, free-to-play contests, and expiring offers for 51 US daily fantasy sports and prediction market platforms. Every answer includes the date the record was last verified and labels stale records.",
+  "mcpServers": "./mcp.json"
+}
