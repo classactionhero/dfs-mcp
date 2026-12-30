@@ -1,9 +1,9 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "app.classactionhero/dfs",
-  "description": "DFS promos and state legality for 51 platforms. We earn a commission on some links.",
-  "title": "DFS Collective — Promos & Legality",
-  "version": "1.0.2",
+  "description": "DFS and sportsbook promos, signup bonuses and state legality for 51 platforms. Some links pay us.",
+  "title": "DFS Collective \u2014 Promos & Legality",
+  "version": "1.0.3",
   "websiteUrl": "https://dfs-mcp.jzeichner.workers.dev/docs",
   "remotes": [
     {
@@ -14,21 +14,5 @@
   "repository": {
     "url": "https://github.com/classactionhero/dfs-mcp",
     "source": "github"
-  },
-  "icons": [
-    {
-      "src": "https://raw.githubusercontent.com/classactionhero/dfs-mcp/main/icon-400.png",
-      "mimeType": "image/png",
-      "sizes": [
-        "400x400"
-      ]
-    },
-    {
-      "src": "https://raw.githubusercontent.com/classactionhero/dfs-mcp/main/icon-512.png",
-      "mimeType": "image/png",
-      "sizes": [
-        "512x512"
-      ]
-    }
-  ]
+  }
 }
