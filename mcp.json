@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "dfs-collective-promos": {
+      "url": "https://dfs-mcp.jzeichner.workers.dev/mcp",
+      "type": "streamable-http"
+    }
+  }
+}
