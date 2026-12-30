@@ -28,7 +28,7 @@ alerts.
   read 2026-12-28 in the pack of record). Both Stripe products above
   are created at production launch, and Stripe product creation runs
   through the CAH Stripe API lane until the general Stripe connector
-  re-auth (a Jordan sitting item, UNLOCKS.md A2) lands.
+  re-auth (an owner sitting item, UNLOCKS.md A2) lands.
 
 ## Listing copy (billing stores, from MARKETPLACES.md)
 
@@ -37,7 +37,7 @@ alerts.
   Category: Entertainment / Gaming. Note the fleet MCPize rule: the
   3 free marketplace slots are already spoken for (CAH, Granary,
   Almanac per A-stores/SATURATION.md), so DFS lists by direct link
-  unless Jordan reallocates a slot; paid slots stay NO. Payouts gate
+  unless the owner reallocates a slot; paid slots stay NO. Payouts gate
   on the MCPize Stripe Connect KYC sitting item.
 - API.market: Title "DFS Promo and Legality API". Short: "Current
   DFS promos by platform and state, with terms, expiries and a
