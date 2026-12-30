@@ -1,0 +1,123 @@
+{
+  "info": {
+    "name": "DFS Collective Promos MCP",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Signup offers, promo codes, state legality, free-to-play contests, and expiring offers for 51 US daily fantasy sports and prediction market platforms. Every answer includes the date the record was last verified and labels stale records."
+  },
+  "item": [
+    {
+      "name": "tools/list",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "https://dfs-mcp.jzeichner.workers.dev/mcp"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"jsonrpc\": \"2.0\", \"id\": 1, \"method\": \"tools/list\", \"params\": {}}"
+        }
+      }
+    },
+    {
+      "name": "get_promo",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "https://dfs-mcp.jzeichner.workers.dev/mcp"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"jsonrpc\": \"2.0\", \"id\": 1, \"method\": \"tools/call\", \"params\": {\"name\": \"get_promo\", \"arguments\": {\"platform\": \"PrizePicks\", \"state\": \"CA\"}}}"
+        }
+      }
+    },
+    {
+      "name": "check_legality",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "https://dfs-mcp.jzeichner.workers.dev/mcp"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"jsonrpc\": \"2.0\", \"id\": 1, \"method\": \"tools/call\", \"params\": {\"name\": \"check_legality\", \"arguments\": {\"platform\": \"PrizePicks\", \"state\": \"TX\", \"format\": \"pickem\"}}}"
+        }
+      }
+    },
+    {
+      "name": "free_to_play_now",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "https://dfs-mcp.jzeichner.workers.dev/mcp"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"jsonrpc\": \"2.0\", \"id\": 1, \"method\": \"tools/call\", \"params\": {\"name\": \"free_to_play_now\", \"arguments\": {}}}"
+        }
+      }
+    },
+    {
+      "name": "expiring_offers",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "https://dfs-mcp.jzeichner.workers.dev/mcp"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"jsonrpc\": \"2.0\", \"id\": 1, \"method\": \"tools/call\", \"params\": {\"name\": \"expiring_offers\", \"arguments\": {\"days\": 7}}}"
+        }
+      }
+    },
+    {
+      "name": "data_status",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "https://dfs-mcp.jzeichner.workers.dev/mcp"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"jsonrpc\": \"2.0\", \"id\": 1, \"method\": \"tools/call\", \"params\": {\"name\": \"data_status\", \"arguments\": {}}}"
+        }
+      }
+    }
+  ]
+}
