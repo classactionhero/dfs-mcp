@@ -11,7 +11,7 @@ Recommended production hostname (HOSTNAME-DECISION.md in this folder):
     script name:  dfs-mcp
     endpoint:     https://dfs-mcp.jzeichner.workers.dev  (POST / or /mcp)
     registry:     app.classactionhero/dfs, remote .../mcp
-If Jordan picks an alternative hostname, change SCRIPT_NAME /
+If the owner picks an alternative hostname, change SCRIPT_NAME /
 EXPECTED_HOST here and the hostname in server.json + README.md before
 running; a custom domain (alternatives B/C) is attached to this same
 Worker afterwards, it is not a different deploy.
@@ -39,7 +39,7 @@ Safety gates:
     network calls except none at all.
   - A real deploy requires BOTH `--deploy` AND the environment
     variable DFS_PROD_LAUNCH_APPROVED=1, which is set only after
-    Jordan makes the launch call recorded in WS7-RECEIPT.md.
+    The owner makes the launch call recorded in WS7-RECEIPT.md.
   - No DNS changes, no custom domain, no cron changes. Since
     2026-12-29 the upload also carries the ToolStats Durable Object
     binding (migration on first deploy) and sets the ADMIN_SECRET
@@ -348,11 +348,11 @@ def main():
     if "--deploy" not in sys.argv:
         print("DRY RUN ONLY: worker-prod.js built, nothing deployed. "
               "A real deploy needs --deploy AND DFS_PROD_LAUNCH_APPROVED=1 "
-              "(set only after Jordan's launch call).")
+              "(set only after the owner's launch call).")
         return
     if os.environ.get("DFS_PROD_LAUNCH_APPROVED") != "1":
         print("REFUSED: --deploy without DFS_PROD_LAUNCH_APPROVED=1. "
-              "The production launch decision is Jordan's (WS7-RECEIPT.md).",
+              "The production launch decision is the owner's (WS7-RECEIPT.md).",
               file=sys.stderr)
         sys.exit(2)
     deploy(script_text)
