@@ -1,0 +1,56 @@
+# DFS Collective Promos
+
+DFS Collective tracks signup offers, promo codes, and referral codes for
+daily fantasy sports (DFS) and prediction market platforms in the United
+States. The dataset covers 51 platforms.
+
+Production MCP endpoint: https://dfs-mcp.jzeichner.workers.dev/mcp
+(POST JSON-RPC 2.0, Streamable HTTP; GET /health is the liveness check;
+GET /server-card is the SEP-2127 server card; the AI catalog is at
+/.well-known/ai-catalog.json.)
+
+## Tools
+
+- get_promo: look up offers by platform, state, or sport. Results
+  include the referral code or link for the platform, its verified
+  date, source, and a freshness flag. Every offer also carries a
+  value score and a verdict (worth it / marginal / trap) computed
+  from its recorded terms, with the score inputs shown. Results are
+  ordered by value score, never by referral value.
+- check_legality: check whether a platform format (pick'em,
+  sweepstakes coins, peer-to-peer, sportsbook) is legal in a US state.
+  Combinations without a sourced record are reported as unknown; the
+  dataset does not infer legality.
+- free_to_play_now: free-to-play contests open now, with closing times.
+- expiring_offers: offers and program windows ending within N days.
+- data_status: dataset coverage and freshness counts.
+- best_offer: the single best offer for a state and a budget, with
+  the value math shown and the runner-up in one line. Legality comes
+  from the same sourced matrix as check_legality.
+
+## Freshness policy
+
+Every record carries the date it was last verified. Records older than
+their freshness window (14 days for offers, 45 days for legality
+entries, 7 days for free-to-play listings) are labeled stale wherever
+they are served. Dates are never changed without a new check. Data is
+refreshed by a daily automated collector; 12 records are manual-mode by
+design and ride a weekly agent-run exception check (see
+MANUAL-RECORDS.md in this pack).
+
+## Access
+
+Anonymous calls are capped at 25 per IP per day. A free fleet API key
+raises the cap to 1,000 calls per day and works across the whole fleet:
+sign up with an email at https://classactionhero.app/api/ and send the
+key as an Authorization: Bearer header.
+
+## Disclosure
+
+Offers served by this server carry referral codes. Some are the
+operator's personal referral codes and some are public promo codes
+published by the platforms; each result labels which kind it is
+(code_kind). We earn a commission on some links. When a reader signs
+up through one of those codes or links, the site operator may
+receive a referral reward from the platform. Offers are ranked by
+value score, never by what a partner pays.
